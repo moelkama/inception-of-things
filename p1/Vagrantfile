@@ -1,0 +1,50 @@
+Vagrant.configure(2) do |config|
+    # [...]
+
+    # first VM
+    config.vm.box = "ubuntu/bionic64"
+
+    config.vm.define "wilS" do |control|
+        control.vm.hostname = "wilS"
+        control.vm.network 'private_network', ip: "192.168.56.110"
+        control.vm.provider 'virtualbox' do |v|
+            v.customize ["modifyvm", :id, "--name", "wilS"]
+            # [...]
+        end
+        # config.vm.provision :shell, inline: => SHELL SHELL
+        # config.vm.provision "shell", inline: <<-SHELL
+        #     sudo setenforce 0
+        #     sudo sed -i 's/^SELINUX=.*/SELINUX=permissive/' /etc/selinux/config
+
+        #     sudo systemctl disable --now firewalld
+
+        #     sudo modprobe br_netfilter
+        #     echo "br_netfilter" | sudo tee /etc/modules-load.d/br_netfilter.conf
+
+        #     curl -sfL https://get.k3s.io | sh -
+        # SHELL
+        # control.vm.provision "shell", path: REDACTED
+    end
+
+    # second VM
+    # config.vm.define "wilSW" do |control|
+    #     control.vm.hostname = "wilSW"
+    #     control.vm.network 'private_network', ip: "192.168.56.111"
+    #     control.vm.provider 'virtualbox' do |v|
+    #         v.customize ["modifyvm", :id, "--name", "wilSW"]
+    #         # [...]
+    #     end
+    #     config.vm.provision "shell", inline: <<-SHELL
+    #         sudo setenforce 0
+    #         sudo sed -i 's/^SELINUX=.*/SELINUX=permissive/' /etc/selinux/config
+
+    #         sudo systemctl disable --now firewalld
+
+    #         sudo modprobe br_netfilter
+    #         echo "br_netfilter" | sudo tee /etc/modules-load.d/br_netfilter.conf
+
+    #         curl -sfL https://get.k3s.io | sh -
+    #     SHELL
+    #     # control.vm.provision "shell", path: REDACTED
+    # end
+end
